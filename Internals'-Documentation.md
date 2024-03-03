@@ -34,7 +34,7 @@ VAT4EU supports, via its auto-loaded observer, the addition of a VAT Number entr
 
 VAT4EU's auto-loaded observer watches for calls to `zen_address_format` on specific pages to provide any VAT Number addition to the requested address' formatting.  If the address-array provided to that function contains a VAT Number, that value is _conditionally_ (see below) appended to the formatted version of the address. That "incoming" address is provided in the 'address' element of the first (read-only) parameter provided by the function's `NOTIFY_END_ZEN_ADDRESS_FORMAT` notification.
 
-***Note***: An installation of VAT4EU on a zc158a base **requires a core-file change**, as present in zc200 via [this](https://github.com/zencart/zencart/pull/6266) merged PR.  You'll need to edit the zc158a version of `/includes/classes/Customer.php`, changing the SQL query in `getFormattedAddressBookList` from
+***Note***: An installation of VAT4EU on a zc158a base **requires core-file changes**, the first as in zc200 via [this](https://github.com/zencart/zencart/pull/6266) merged PR.  You'll need to edit the zc158a version of `/includes/classes/Customer.php`, changing the SQL query in `getFormattedAddressBookList` from
 
 ```
         $sql = "SELECT address_book_id,
@@ -75,7 +75,20 @@ to
 
 ```
 
-Without that change, VAT Numbers ***will not be included*** in a formatted address' output!
+An additional change, identified in [this](https://github.com/zencart/zencart/pull/6281) Zen Cart PR is to maintain those values on the `zen_address_format` function's notification.  You'll need to edit `/includes/functions/functions_addresses.php`, finding the following line in the `zen_address_format` function:
+
+```php
+    // store translated values into original array, just for the sake of the notifier
+    $incoming = $address;
+```
+
+and changing it to:
+```php
+    // store translated values into original array, just for the sake of the notifier
+    $incoming = array_merge($incoming, $address);
+```
+
+Without those changes, VAT Numbers ***will not be included*** in a formatted address' output on zc158a!
 
 ##### `account_history_info` and `checkout_success` Pages
 
