@@ -1,6 +1,6 @@
 ## Design Notes
 
-This article identifies the various changes provided by VAT4EU.
+This article identifies the various changes provided by VAT4EU versions _prior to_ v4.0.0.
 
 ### Storefront Changes
 
