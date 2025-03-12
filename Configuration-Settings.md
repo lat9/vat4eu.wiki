@@ -1,3 +1,4 @@
+## VAT for EU Countries Settings
 Once you've installed the plugin, a new configuration group is available in your admin's menu: `Configuration :: VAT for EU Countries`. The following settings are provided:
 | Name                                                  | Description                                                  |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
@@ -9,4 +10,9 @@ Once you've installed the plugin, a new configuration group is available in your
 | <em>VAT Number</em> Validation                        | Identify the method to use when validating a <em>VAT Number</em>, either:<br>1. <b>Admin</b>.  All <em>VAT Number</em> validation is performed under admin-control.  When a customer adds or updates the <em>VAT Number</em> associated with one of their addresses, that address does not qualify for any <em>VAT Refund</em> until the admin takes action. This is the default.<br>2. <b>Customer</b>.  When a customer enters or updates a <em>VAT Number</em>, the plugin uses the <em>VIES</em> validation service to immediately see if that value is valid.  If valid and the customer uses that address as an order's billing-address, they receive a <em>VAT Refund</em> on qualifying orders.  Otherwise, admin-validation is required prior to any refund. |
 | VAT Number: Unvalidated Indicator                     | Identify the character(s) to be appended to any <em>VAT Number</em> display when that number has not been validated and, thus, cannot be used to receive any <em>VAT Refund</em>.  Default: * |
 | Enable debug?                                         | Choose whether or not (false, the default) the plugin's debug output is to be enabled. |
+
+## Other Settings
+The following configuration settings are also required for full VAT4EU customization:
+1. **Configuration :: My Store :: Store Address and Phone**. Update this value to include your store's VAT Number for display on invoices and packing-slips.
+2. **Configuration :: Customer Details :: Company**. Ensure that this value is set to true. VAT4EU inserts its "VAT Number" fields within the Company block of any entered address. If not set to true, a VAT Number will never be entered!
 
